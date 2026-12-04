@@ -1,12 +1,16 @@
-# civiai.org
+# civiai.org landing page
 
-Static rebuild of the CiviAI marketing site (originally built in Webflow by Applied Alchemy).
+Static rebuild of the CiviAI landing page (originally built in Webflow by Applied Alchemy), hosted on Cloudflare.
 
-- `index.html` — landing page (original Webflow markup, CSS and interaction runtime, all self-hosted)
-- `terms-of-service.html`, `privacy-policy.html` — legal pages, served at `/terms-of-service` and `/privacy-policy`
-- `assets/` — CSS, JS, images and Figtree fonts (no third-party requests)
-- `vercel.json` — clean URLs and long-lived caching for `/assets`
+- `public/index.html` — landing page (original Webflow markup, CSS and interaction runtime, all self-hosted)
+- `public/assets/` — CSS, JS, images and Figtree fonts (no third-party requests)
+- `public/terms-of-service.html`, `public/privacy-policy.html` — static copies of the legal pages (not routed; the app server still serves the live ones)
+- `wrangler.jsonc` — Cloudflare Worker config: serves `public/` and claims only `civiai.org/` and `civiai.org/assets/*` (plus the same on `www`)
 
-No build step. Preview locally with `npx serve .`; deploy on Vercel with the "Other" framework preset and no build command.
+## How it fits together
 
-The "Sign in" button links to `/ask-civi/`, the CiviAI application, which is a separate backend service and is not part of this repository.
+civiai.org's DNS still points at the CiviAI app server. The Worker routes intercept just the landing page and its assets; everything else (`/ask-civi/`, `/api/...`, sign-in, billing, legal pages) passes through to the app server unchanged. Removing the routes restores the previous behaviour.
+
+## Deploy
+
+Pushes to `main` deploy through Cloudflare Workers Builds (`npx wrangler deploy`). No build step. Preview locally with `npx wrangler dev` or `npx serve public`.

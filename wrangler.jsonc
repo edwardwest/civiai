@@ -1,0 +1,17 @@
+{
+  // Cloudflare Worker that serves the static landing page in ./public.
+  // Only the routes below go to this Worker; every other civiai.org path
+  // (/ask-civi/, /api/..., legal pages, etc.) continues to the app server.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "civiai-landing",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "civiai.org/", "zone_name": "civiai.org" },
+    { "pattern": "civiai.org/assets/*", "zone_name": "civiai.org" },
+    { "pattern": "www.civiai.org/", "zone_name": "civiai.org" },
+    { "pattern": "www.civiai.org/assets/*", "zone_name": "civiai.org" }
+  ]
+}
