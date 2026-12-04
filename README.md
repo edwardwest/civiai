@@ -13,4 +13,4 @@ civiai.org's DNS still points at the CiviAI app server. The Worker routes interc
 
 ## Deploy
 
-Pushes to `main` deploy through Cloudflare Workers Builds (`npx wrangler deploy`). No build step. Preview locally with `npx wrangler dev` or `npx serve public`.
+The Worker is named `civiai` in Cloudflare. Pushes to `main` deploy through Cloudflare Workers Builds (`npx wrangler deploy`). No build step. Preview locally with `npx wrangler dev` or `npx serve public`.

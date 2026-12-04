@@ -3,7 +3,7 @@
   // Only the routes below go to this Worker; every other civiai.org path
   // (/ask-civi/, /api/..., legal pages, etc.) continues to the app server.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "civiai-landing",
+  "name": "civiai",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
